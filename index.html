@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Marwa Luxury — Salon &amp; Spa | Sidi Bouzid</title>
+<meta name="description" content="Marwa Luxury, salon &amp; spa à Sidi Bouzid : sauna, massage californien, soins du visage, des mains et des pieds. Un cocon de douceur au cœur de la ville." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* L'orbe lumineux bleu magique */
+#magic-cursor-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Laisse passer tous les clics à travers */
+  z-index: 999999;      /* Reste au-dessus de tout le contenu */
+  display: block;
+}
+:root{
+  --ink-950:#0b0906;
+  --ink-900:#15100c;
+  --ink-850:#1c1610;
+  --ink-800:#241c15;
+  --gold-400:#d8b25c;
+  --gold-300:#eecf8f;
+  --gold-100:#f7e9c8;
+  --rose-300:#dcada2;
+  --cream-50:#f7f0e4;
+  --cream-70:rgba(247,240,228,.72);
+  --cream-45:rgba(247,240,228,.48);
+  --line:rgba(247,240,228,.14);
+  --shadow-gold: 0 8px 30px -8px rgba(216,178,92,.55);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink-950);
+  color:var(--cream-50);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05;letter-spacing:.01em;}
+.eyebrow{
+  font-size:.72rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold-300);
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  gap:.6em;
+}
+.eyebrow::before{
+  content:"";
+  width:28px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-400));
+}
+.container{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,64px);
+}
+
+/* ===== Scroll-driven ambient background ===== */
+#ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--ink-950);
+}
+
+/* 1. Set the default state of ALL layers to hidden (opacity 0) */
+#ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--ink-950);
+}
+
+#ambient .layer {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  /* 1. Force the hidden state and bypass app.js inline style overrides */
+  opacity: 0 !important;
+  /* 2. Enable a beautiful, slow 2-second transition */
+  transition: opacity 2s ease-in-out !important;
+  filter: blur(0px) saturate(1);
+  will-change: opacity;
+  z-index: 1;
+}
+
+#ambient .layer.active {
+  /* 3. Force the active state and bypass app.js inline style overrides */
+  opacity: 1 !important;
+  z-index: 2;
+}
+
+#ambient .veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(11,9,6,.15), rgba(11,9,6,.50) 62%, var(--ink-950) 100%),
+    linear-gradient(180deg, rgba(11,9,6,.15), rgba(11,9,6,.40));
+  transition: background 1s var(--ease);
+  /* 4. Keep the dark veil on top of all images (images are z-index 1 and 2) */
+  z-index: 3; 
+}
+
+/* Add this small block to keep the film grain on top of everything as well */
+#ambient .grain{
+  position:absolute; inset:0;
+  opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode:overlay;
+  z-index: 4; 
+}
+
+main{position:relative;z-index:1;}
+
+/* Crazy luxurious calligraphy badge */
+.crazy-badge {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 4vw, 3rem); /* Big and responsive */
+  color: var(--gold-300);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 0 20px rgba(216, 178, 92, 0.4);
+}
+
+/* Glowing Rhombus symbol */
+.crazy-badge .rhombus {
+  color: var(--gold-400);
+  font-size: 1.1rem;
+  display: inline-block;
+  animation: float-rhombus 3s infinite ease-in-out;
+}
+
+@keyframes float-rhombus {
+  0%, 100% { transform: scale(1) rotate(45deg); filter: drop-shadow(0 0 2px var(--gold-400)); }
+  50% { transform: scale(1.2) rotate(45deg); filter: drop-shadow(0 0 8px var(--gold-300)); }
+}
+/* ===== FLOATING NAVIGATION BAR ===== */
+.pill-nav {
+  position: fixed !important;
+  bottom: 24px !important;
+  
+  /* Precision absolute centering */
+  left: 50% !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  right: auto !important;
+  margin: 0 !important;
+  
+  /* Increased max-width so all 6 items and labels fit comfortably */
+  width: calc(100% - 32px) !important;
+  max-width: 680px !important; 
+  height: 64px !important;
+  
+  /* Styling & Blur Effect */
+  background: rgba(18, 14, 10, 0.6) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 32px !important;
+  
+  /* Flexbox alignment */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 10px !important;
+  z-index: 100000 !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
+}
+
+.pill-nav a {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: .82rem;
+  letter-spacing: .02em;
+  color: var(--cream-70);
+  transition: background .35s var(--ease), color .35s var(--ease);
+  white-space: nowrap;
+}
+
+.pill-nav a svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.pill-nav a.active {
+  background: linear-gradient(155deg, var(--gold-100), var(--gold-400));
+  color: var(--ink-950);
+  font-weight: 500;
+}
+
+.pill-nav a:not(.active):hover {
+  color: var(--cream-50);
+  background: rgba(247, 240, 228, .06);
+}
+
+.pill-nav .label {
+  display: inline;
+}
+
+/* TABLETS (850px and down) - Hide text labels to keep the layout perfectly clean */
+@media (max-width: 850px) {
+  .pill-nav {
+    max-width: 380px !important;
+  }
+  .pill-nav .label {
+    display: none !important;
+  }
+  .pill-nav a {
+    padding: 12px !important;
+  }
+}
+
+/* SMARTPHONES (640px and down) - Keeps everything snug and fully centered */
+@media (max-width: 640px) {
+  .pill-nav {
+    gap: 2px !important;
+    padding: 5px !important;
+    bottom: 14px !important;
+    max-width: 320px !important;
+  }
+  
+  .pill-nav a {
+    padding: 11px !important;
+  }
+}
+/* Updated mobile styles to keep the navbar perfectly centered */
+@media (max-width: 640px) {
+  .pill-nav {
+    gap: 2px !important;
+    padding: 5px !important;
+    bottom: 14px !important;
+    
+    /* Forces centering to persist on mobile screens */
+    left: 50% !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    margin: 0 !important;
+  }
+  
+  .pill-nav a {
+    padding: 11px !important;
+  }
+  
+  .pill-nav .label {
+    display: none !important;
+  }
+}
+/* ===== Reveal ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.08s;}
+.reveal-delay-2{transition-delay:.16s;}
+.reveal-delay-3{transition-delay:.24s;}
+.reveal-delay-4{transition-delay:.32s;}
+
+/* ===== Buttons ===== */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:.6em;
+  padding:15px 30px;
+  border-radius:999px;
+  font-size:.85rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border:1px solid transparent;
+  isolation:isolate;
+  overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(155deg,var(--gold-100),var(--gold-400) 60%, #c79a44);
+  color:var(--ink-950);
+  font-weight:500;
+  box-shadow:var(--shadow-gold);
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px -8px rgba(216,178,92,.7);}
+.btn-primary::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .8s var(--ease);
+  z-index:-1;
+}
+.btn-primary:hover::after{transform:translateX(120%);}
+.btn-ghost{
+  border-color:var(--line);
+  color:var(--cream-70);
+  background:rgba(247,240,228,.03);
+  transition:border-color .4s var(--ease), color .4s var(--ease), background .4s var(--ease);
+}
+.btn-ghost:hover{border-color:var(--gold-400);color:var(--gold-300);background:rgba(216,178,92,.08);}
+
+/* ===== Section base ===== */
+section{
+  position:relative;
+  padding:min(16vh,150px) 0 min(10vh,90px);
+}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(2.1rem,4vw,3rem);margin-top:14px;color:var(--cream-50);}
+.section-head p{margin-top:16px;color:var(--cream-70);font-size:1.02rem;line-height:1.7;}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding-top:110px;
+  padding-bottom:140px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+}
+.status-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cream-70);
+  border:1px solid var(--line);
+  padding:8px 16px 8px 12px;
+  border-radius:999px;
+  margin-bottom:26px;
+}
+.status-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-400);box-shadow:0 0 0 4px rgba(216,178,92,.18);}
+#hero h1{
+  font-size:clamp(3.2rem,8vw,5.6rem);
+  color:var(--cream-50);
+  margin-bottom:6px;
+}
+#hero .subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(1.1rem,2vw,1.4rem);
+  color:var(--gold-300);
+  margin-bottom:22px;
+}
+#hero .lede{
+  max-width:480px;
+  color:var(--cream-70);
+  font-size:1.05rem;
+  line-height:1.75;
+  margin-bottom:36px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:48px;}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:28px 36px;
+  padding-top:30px;
+  border-top:1px solid var(--line);
+}
+.hero-meta div{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:var(--cream-70);}
+.hero-meta svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--gold-400);}
+.hero-meta b{display:block;color:var(--cream-50);font-weight:500;font-size:.95rem;}
+
+.portrait-frame{
+  position:relative;
+  aspect-ratio:4/5.1;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.75);
+}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%;}
+.portrait-frame .frame-tag{
+  position:absolute;left:18px;bottom:18px;right:18px;
+  background:rgba(11,9,6,.5);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(247,240,228,.16);
+  border-radius:16px;
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.frame-tag .stars{color:var(--gold-300);font-size:.95rem;letter-spacing:2px;}
+.frame-tag small{display:block;color:var(--cream-70);font-size:.68rem;letter-spacing:.06em;margin-top:3px;}
+
+@media (max-width:900px){
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .portrait-frame {
+    order: -1;
+    aspect-ratio: 4/5.1;  /* Restores the elegant vertical look from PC view */
+    max-width: 340px;     /* Perfectly scaled down for phone screens */
+    margin: 0 auto 15px;  /* Centers the frame beautifully on mobile screens */
+  }
+
+  .portrait-frame img {
+    object-fit: contain;  /* Guarantees your logo graphic never gets cropped or cut off */
+    padding: 15px;        /* Gives the logo premium breathing room inside the frame */
+  }
+}
+
+/* ===== About ===== */
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+.about-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/3.6;border:1px solid var(--line);}
+.about-photo img{width:100%;height:100%;object-fit:cover;}
+.about-list{list-style:none;margin-top:30px;display:grid;gap:16px;}
+.about-list li{display:flex;gap:14px;font-size:.95rem;color:var(--cream-70);align-items:flex-start;}
+.about-list svg{width:19px;height:19px;flex:none;color:var(--gold-400);margin-top:2px;}
+.stat-row{display:flex;gap:40px;margin-top:38px;flex-wrap:wrap;}
+.stat-row .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-300);}
+.stat-row .cap{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-45);margin-top:2px;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px;}.about-photo{max-width:360px;}}
+
+/* ===== Services ===== */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.service-card{
+  position:relative;
+  padding:34px 28px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(247,240,228,.045),rgba(247,240,228,.015));
+  transition:transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease);
+}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(216,178,92,.45);background:linear-gradient(160deg,rgba(216,178,92,.09),rgba(247,240,228,.02));}
+.service-card .icon{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(216,178,92,.12);
+  color:var(--gold-300);
+  margin-bottom:22px;
+}
+.service-card .icon svg{width:22px;height:22px;}
+.service-card h3{font-size:1.5rem;color:var(--cream-50);margin-bottom:4px;}
+.service-card .ar{font-size:.78rem;color:var(--cream-45);letter-spacing:.02em;margin-bottom:14px;display:block;}
+.service-card p{font-size:.9rem;color:var(--cream-70);line-height:1.65;margin-bottom:20px;}
+.price-list{list-style:none;display:grid;gap:9px;border-top:1px solid var(--line);padding-top:16px;}
+.price-list li{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--cream-70);}
+.price-list b{color:var(--gold-300);font-weight:500;white-space:nowrap;}
+@media(max-width:900px){.service-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.service-grid{grid-template-columns:1fr;}}
+
+.price-note{margin-top:30px;font-size:.82rem;color:var(--cream-45);font-style:italic;}
+
+/* ===== Gallery ===== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:110px;
+  grid-auto-flow:dense;
+  gap:12px;
+}
+.gallery-grid a{
+  position:relative;
+  grid-column:span 2;
+  grid-row:span 2;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  display:block;
+}
+.gallery-grid a:nth-child(1),.gallery-grid a:nth-child(4){grid-row:span 3;}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease), filter .7s var(--ease);filter:saturate(.92) brightness(.94);}
+.gallery-grid a:hover img{transform:scale(1.07);filter:saturate(1.05) brightness(1);}
+.gallery-grid a::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(200deg,transparent 55%,rgba(11,9,6,.55));
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.gallery-grid a:hover::after{opacity:1;}
+@media(max-width:760px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+  .gallery-grid a{grid-column:span 1 !important;grid-row:span 2 !important;}
+  .gallery-grid a:nth-child(1),.gallery-grid a:nth-child(4){grid-row:span 2 !important;}
+}
+
+/* ===== Trust strip ===== */
+.trust-strip{
+  display:flex;flex-wrap:wrap;
+  gap:0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin:10px 0 0;
+}
+.trust-item{
+  flex:1 1 220px;
+  padding:30px clamp(14px,3vw,30px);
+  display:flex;align-items:center;gap:16px;
+  border-right:1px solid var(--line);
+}
+.trust-item:last-child{border-right:none;}
+.trust-item svg{width:26px;height:26px;color:var(--gold-400);flex:none;}
+.trust-item .t-num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--cream-50);line-height:1;}
+.trust-item .t-cap{font-size:.74rem;color:var(--cream-45);letter-spacing:.03em;margin-top:4px;}
+@media(max-width:760px){.trust-item{flex:1 1 50%;border-right:none;border-bottom:1px solid var(--line);}}
+/* Custom premium divider matching the gold button styles */
+/* ===== Map Section ===== */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+}
+.map-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.map-info h3 {
+  font-size: 2.1rem;
+  color: var(--gold-300);
+}
+.map-info p {
+  color: var(--cream-70);
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+.map-wrapper {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 16/10;
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.5);
+}
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Dark filter to make Google Maps match your website's gorgeous dark luxury theme */
+  filter: grayscale(1) invert(0.92) contrast(1.1) saturate(0.6);
+}
+
+@media(max-width: 900px) {
+  .map-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .map-wrapper {
+    aspect-ratio: 4/3;
+  }
+}
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;}
+.contact-card{
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:34px;
+  background:rgba(247,240,228,.03);
+}
+.contact-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+.contact-row:last-of-type{border-bottom:none;}
+.contact-row svg{width:19px;height:19px;color:var(--gold-400);flex:none;margin-top:3px;}
+.contact-row b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-45);margin-bottom:4px;}
+.contact-row span{font-size:.98rem;color:var(--cream-50);}
+.social-row{display:flex;gap:12px;margin-top:26px;}
+.social-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream-70);
+  transition:all .4s var(--ease);
+}
+.social-btn:hover{border-color:var(--gold-400);color:var(--gold-300);background:rgba(216,178,92,.1);}
+.social-btn svg{width:17px;height:17px;}
+
+.form-card{border:1px solid var(--line);border-radius:22px;padding:34px;background:rgba(21,16,12,.4);backdrop-filter:blur(6px);}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-45);margin-bottom:8px;}
+.field input,.field textarea{
+  width:100%;
+  background:rgba(247,240,228,.04);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  color:var(--cream-50);
+  font-family:'Jost',sans-serif;
+  font-size:.95rem;
+  transition:border-color .35s var(--ease), background .35s var(--ease);
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold-400);background:rgba(216,178,92,.06);}
+.field textarea{resize:vertical;min-height:120px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-note{font-size:.76rem;color:var(--cream-45);margin-top:6px;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px;}.two-col{grid-template-columns:1fr;}}
+
+/* ===== Footer ===== */
+footer{
+  border-top:1px solid var(--line);
+  padding:44px 0 130px;
+  text-align:center;
+}
+footer .fmark{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-300);margin-bottom:14px;}
+footer .fsocial{display:flex;justify-content:center;gap:14px;margin-bottom:18px;}
+footer p{font-size:.78rem;color:var(--cream-45);}
+
+::selection{background:var(--gold-400);color:var(--ink-950);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  #ambient .layer{transition:none;}
+}
+/* ===== LUXURY FOOTER ===== */
+footer {
+  background: var(--ink-950);
+  padding: 80px 0 120px 0; /* Extra bottom padding so the floating nav bar doesn't cover it */
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 10;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold-300);
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--cream-70);
+  font-size: 0.9rem;
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.05em;
+  transition: color 0.3s var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--gold-300);
+}
+
+/* Social Icons Wrapper */
+.footer-socials {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--cream-70);
+  transition: all 0.3s var(--ease);
+}
+
+.footer-socials a:hover {
+  color: var(--ink-950);
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+  transform: translateY(-3px);
+}
+
+.footer-socials svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.footer-divider {
+  width: 100%;
+  max-width: 1200px;
+  height: 1px;
+  background: var(--line);
+  margin: 10px 0;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  color: var(--cream-50);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom a {
+  color: var(--cream-50);
+}
+
+.footer-bottom a:hover {
+  color: var(--gold-300);
+}
+
+@media (max-width: 640px) {
+  footer {
+    padding: 60px 0 110px 0;
+  }
+  .footer-links {
+    gap: 16px 24px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+  <canvas id="magic-cursor-canvas"></canvas>
+
+<div id="ambient" aria-hidden="true">
+  <div class="layer active" style="background-image:url('spa-1.jpg')"></div>
+  <div class="layer" style="background-image:url('spa-2.jpg')"></div>
+  <div class="layer" style="background-image:url('spa-3.jpeg')"></div>
+  <div class="layer" style="background-image:url('spa-4.jpg')"></div>
+  <div class="layer" style="background-image:url('spa-5.jpg')"></div>
+  <div class="layer" style="background-image:url('spa-6.jpg')"></div>
+  <div class="veil"></div>
+  <div class="grain"></div>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge-container reveal">
+        <div class="crazy-badge"><span class="rhombus">◆</span> La meilleure thérapeute de spa en Sidi Bouzid</div>
+      </div>
+      
+      <div class="status-chip reveal reveal-delay-1"><span class="dot"></span>Sur rendez-vous · Sidi Bouzid</div>
+      <h1 class="reveal reveal-delay-1">Marwa Luxury</h1>
+      <p class="subtitle reveal reveal-delay-2">Salon &amp; Spa — un cocon de douceur</p>
+      <p class="lede reveal reveal-delay-2">
+        Sauna, massage californien, soins du visage, des mains et des pieds :
+        chaque rituel est pensé pour vous offrir une vraie parenthèse de calme,
+        au cœur de Sidi Bouzid.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a class="btn btn-primary" href="https://wa.me/21622161808" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M20.5 12a8.5 8.5 0 1 1-4.3-7.4L20 3l-1.2 3.7A8.46 8.46 0 0 1 20.5 12Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.3 8.6c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.4.2.5.7 1.6.7 1.7.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.2.2-.3.3-.1.6.6 1 1.2 1.6 2.1 2.1.3.2.5.1.6-.1l.5-.6c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.3.1.4.1.9-.2 1.3-.3.4-1 .8-1.7.8-1.6 0-3.4-1-4.6-2.2-1.2-1.2-2-2.9-2-3.9 0-.7.3-1.2.6-1.4Z" fill="currentColor"/></svg>
+          Réserver
+        </a>
+        <a class="btn btn-ghost" href="#services">Voir nos soins</a>
+      </div>
+      <div class="hero-meta reveal reveal-delay-4">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div><b>Immeuble Ben Hamida, 3ème étage</b>À côté de Jamil Parfumerie, près de la Mosquée Rahma, Sidi Bouzid</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.5.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.8a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.3 1l-2.1 2.3Z" stroke="currentColor" stroke-width="1.4"/></svg>
+          <div><b>+216 22 161 808</b>WhatsApp &amp; appels</div></div>
+      </div>
+    </div>
+    <div class="portrait-frame reveal reveal-delay-2">
+      <img src="logo.png" alt="Ambiance du salon Marwa Luxury" />
+      <div class="frame-tag">
+        <div><span class="stars">★★★★★</span><small>Avis clientes vérifiés</small></div>
+        <div style="text-align:right"><b style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-300)">9.8K</b><small>abonnées Facebook</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <img src="spa-2.jpg" alt="Intérieur du salon Marwa Luxury" />
+    </div>
+    <div>
+      <div class="eyebrow reveal">À propos</div>
+      <h2 class="reveal reveal-delay-1">Une adresse de confiance, pensée pour vous</h2>
+      <p style="color:var(--cream-70);margin-top:18px;line-height:1.8;font-size:1rem" class="reveal reveal-delay-2">
+        Niché au 3<sup>ème</sup> étage de l'immeuble Ben Hamida, non loin de la Mosquée Rahma,
+        Marwa Luxury accueille chaque cliente dans un cadre discret et chaleureux.
+        Du sauna vapeur aux soins du visage sur-mesure, chaque rituel est réalisé
+        avec des gestes précis et des produits de qualité — pour que vous repartiez
+        aussi légère à l'intérieur qu'à l'extérieur.
+      </p>
+      <ul class="about-list reveal reveal-delay-3">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cadre discret, chaleureux et pensé pour la détente</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Techniciennes expérimentées et à l'écoute</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Produits et protocoles professionnels</li>
+      </ul>
+      <div class="stat-row reveal reveal-delay-4">
+        <div><div class="num">9.8K+</div><div class="cap">Abonnées Facebook</div></div>
+        <div><div class="num">5★</div><div class="cap">Avis clientes</div></div>
+        <div><div class="num">5</div><div class="cap">Rituels signature</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Nos soins</div>
+      <h2 class="reveal reveal-delay-1">Des rituels pour chaque besoin</h2>
+      <p class="reveal reveal-delay-2">Cinq univers de soin, du sauna purifiant aux finitions mains &amp; pieds, pour une détente complète, de la tête aux pieds.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15c1.5 1.5 2 2.7 2 4M8 15c1.5 1.5 2 2.7 2 4M12 15c1.5 1.5 2 2.7 2 4M16 15c1.5 1.5 2 2.7 2 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 11c0-4 3-7 5-9 0 2 1 3 2 4s2 2 2 4a4 4 0 1 1-8 0c0-1 .3-1.8.7-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Sauna &amp; Hammam</h3>
+        <span class="ar">الساونا والحمّام</span>
+        <p>Une vapeur purifiante qui détend les muscles, ouvre les pores et libère l'esprit avant votre soin.</p>
+        <ul class="price-list">
+          <li>Séance sauna, 30 min <b>35 DT</b></li>
+          <li>Sauna + gommage corps <b>55 DT</b></li>
+        </ul>
+      </div>
+      
+      <div class="service-card reveal reveal-delay-1">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 20c0-4 1-6 1-9a4 4 0 1 1 8 0c0 3 1 5 1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 8c.5 1.5 1.5 2 3 2s2.5-.5 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Massage Californien</h3>
+        <span class="ar">مساج كاليفورني</span>
+        <p>Gestes lents, enveloppants et fluides pour une détente profonde du corps et de l'esprit.</p>
+        <ul class="price-list">
+          <li>Massage relaxant, 1h <b>70 DT</b></li>
+          <li>Massage aux pierres chaudes <b>100 DT</b></li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M9.3 10.3s.8-1 1.7 0M14.7 10.3s-.8-1-1.7 0M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Soin du Visage</h3>
+        <span class="ar">العناية بالوجه</span>
+        <p>Nettoyage profond et hydratation sur-mesure pour révéler l'éclat naturel de votre peau.</p>
+        <ul class="price-list">
+          <li>Nettoyage de peau <b>60 DT</b></li>
+          <li>Soin hydratant / anti-âge <b>100 DT</b></li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 21v-6.5c0-1 .3-1.6 1-2.3l1-1M8 21H6.5A2.5 2.5 0 0 1 4 18.5V13c0-3.9 1.8-6.5 4-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 12V6a1.5 1.5 0 1 1 3 0v4M13 11.5V5a1.5 1.5 0 1 1 3 0v6M16 11V7a1.5 1.5 0 1 1 3 0v7.5c0 3.6-2 6.5-5 6.5h-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Soins des Mains</h3>
+        <span class="ar">العناية باليدين</span>
+        <p>Manucure soignée, du limage à la pose de vernis, pour des mains impeccables.</p>
+        <ul class="price-list">
+          <li>Manucure classique <b>25 DT</b></li>
+          <li>Manucure spa <b>40 DT</b></li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-3-1-6-4-6-8 0-3 1-5 2-7 .5 2 1.5 3 2.5 3S12 8 12 5c0 3 1 4 1.5 4s2-1 2.5-3c1 2 2 4 2 7 0 4-3 7-6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3>Soins des Pieds</h3>
+        <span class="ar">العناية بالقدمين</span>
+        <p>Un moment de légèreté et de fraîcheur pour des pieds parfaitement choyés.</p>
+        <ul class="price-list">
+          <li>Pédicure classique <b>35 DT</b></li>
+          <li>Pédicure spa deluxe <b>55 DT</b></li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(160deg,rgba(216,178,92,.14),rgba(247,240,228,.02));">
+        <h3 style="font-size:1.3rem">Un soin sur-mesure&nbsp;?</h3>
+        <p style="margin-top:8px">Dites-nous ce dont vous avez besoin, on compose le rituel avec vous.</p>
+        <a class="btn btn-primary" style="margin-top:10px;padding:12px 24px;font-size:.78rem" href="#contact">Nous écrire</a>
+      </div>
+
+    </div>
+    <p class="price-note reveal">Tarifs indicatifs, susceptibles d'évoluer — contactez-nous pour un devis personnalisé.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Galerie</div>
+      <h2 class="reveal reveal-delay-1">Un aperçu de votre moment</h2>
+      <p class="reveal reveal-delay-2">Quelques images de l'ambiance et des soins réalisés au salon.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <a href="ch5.jpg" target="_blank" rel="noopener"><img src="ch5.jpg" alt="Marwa Luxury"/></a>
+      <a href="rcp.jpg" target="_blank" rel="noopener"><img src="rcp.jpg" alt="Marwa Luxury"/></a>
+      <a href="ch2.jpg" target="_blank" rel="noopener"><img src="ch2.jpg" alt="Marwa Luxury"/></a>
+      <a href="ch4.jpg" target="_blank" rel="noopener"><img src="ch4.jpg" alt="Marwa Luxury"/></a>
+      <a href="ch3.jpg" target="_blank" rel="noopener"><img src="ch3.jpg" alt="Marwa Luxury"/></a>
+      <a href="ch1.jpg" target="_blank" rel="noopener"><img src="ch1.jpg" alt="Marwa Luxury"/></a>
+    </div>
+
+    <div class="trust-strip reveal">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 14.5 8.5 21 9.3 16 13.9 17.5 20.5 12 17 6.5 20.5 8 13.9 3 9.3 9.5 8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div><div class="t-num">5★</div><div class="t-cap">Note moyenne des avis clientes</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div><div class="t-num">9.8K+</div><div class="t-cap">Abonnées sur Facebook</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.4"/></svg>
+        <div><div class="t-num">Sidi Bouzid</div><div class="t-cap">Immeuble Ben Hamida, 3ème étage</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="location" style="border-top: 1px solid var(--line);">
+  <div class="container">
+    <div class="map-grid">
+      <div class="map-info reveal">
+        <div class="eyebrow">Localisation</div>
+        <h2>Nous trouver facilement</h2>
+        <p>
+          Le salon <strong>Marwa Luxury</strong> est idéalement situé au cœur de Sidi Bouzid. 
+          Retrouvez-nous au 3ème étage de l'immeuble Ben Hamida, juste à côté de Jamil Parfumerie 
+          et à quelques pas de la Mosquée Rahma.
+        </p>
+        <div style="margin-top: 10px;">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=35.03830975681142,9.489321568120419" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" style="color:var(--gold-400)"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 7v13M15 4v13" stroke="currentColor" stroke-width="1.4"/></svg>
+            Ouvrir dans Google Maps
+          </a>
+        </div>
+      </div>
+      <div class="map-wrapper reveal reveal-delay-2">
+        <iframe 
+          src="https://maps.google.com/maps?q=35.03830975681142,9.489321568120419&z=17&output=embed" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Contact</div>
+      <h2 class="reveal reveal-delay-1">Réservez votre moment</h2>
+      <p class="reveal reveal-delay-2">Par téléphone, WhatsApp ou message — on vous répond avec plaisir.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div><b>Adresse</b><span>3ème étage, Immeuble Ben Hamida, à côté de Jamil Parfumerie, près de la Mosquée Rahma, Sidi Bouzid</span></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.5.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.8a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.3 1l-2.1 2.3Z" stroke="currentColor" stroke-width="1.4"/></svg>
+          <div><b>Téléphone / WhatsApp</b><span><a href="tel:+21622161808">+216 22 161 808</a></span></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" stroke="currentColor" stroke-width="1.4"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.4"/></svg>
+          <div><b>Email</b><span><a href="mailto:marwaluxuryspa@gmail.com">marwaluxuryspa@gmail.com</a></span></div>
+        </div>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.facebook.com/MarwaLuxury/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9h2V6h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.2l.8-3H14V9.4c0-.2.2-.4.4-.4Z" fill="currentColor"/></svg></a>
+          <a class="social-btn" href="https://www.instagram.com/marwa.luxury/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.5"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor"/></svg></a>
+          <a class="social-btn" href="https://www.google.com/maps/search/?api=1&query=Immeuble%20Ben%20Hamida%20Jamil%20Parfumerie%20Mosqu%C3%A9e%20Rahma%20Sidi%20Bouzid" target="_blank" rel="noopener" aria-label="Itinéraire"><svg viewBox="0 0 24 24" fill="none"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 7v13M15 4v13" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </div>
+
+      <form class="form-card reveal reveal-delay-1" id="contactForm">
+        <div class="two-col">
+          <div class="field"><label for="fname">Nom</label><input id="fname" type="text" placeholder="Votre nom" required /></div>
+          <div class="field"><label for="fphone">Téléphone</label><input id="fphone" type="tel" placeholder="Votre numéro" required /></div>
+        </div>
+        <div class="field"><label for="fsoin">Soin souhaité</label><input id="fsoin" type="text" placeholder="Ex. massage, soin visage…" /></div>
+        <div class="field"><label for="fmsg">Message</label><textarea id="fmsg" placeholder="Dites-nous vos disponibilités…"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Envoyer la demande</button>
+        <p class="form-note">Votre message s'ouvrira dans votre application e-mail, prêt à être envoyé.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Marwa Luxury</div>
+        
+        <div class="footer-links">
+          <a href="#home">Accueil</a>
+          <a href="#about">À propos</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Galerie</a>
+          <a href="#location">Adresse</a>
+          <a href="#contact">Contact</a>
+        </div>
+        
+        <div class="footer-socials">
+          <a href="https://www.tiktok.com/@luxuryskin3" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" style="width:22px; height:22px; fill:currentColor;"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.74-3.94-1.78-.22-.22-.41-.47-.58-.73v6.52c0 1.68-.45 3.42-1.49 4.74-1.04 1.35-2.73 2.21-4.44 2.25-2 .16-4.13-.7-5.26-2.38-1.21-1.72-1.29-4.19-.24-6.02 1.05-1.9 3.25-3.04 5.43-2.86v4.02c-1.11-.13-2.34.34-2.88 1.34-.63 1.08-.28 2.6.79 3.25.96.63 2.37.38 3.03-.58.42-.58.46-1.32.46-2.03V0h.42z"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" style="width:22px; height:22px; fill:currentColor;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" style="width:22px; height:22px; fill:currentColor;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+        
+        <hr class="luxury-divider">
+        
+        <div class="footer-bottom">
+          <div>© 2026 Marwa Luxury. Tous droits réservés.</div>
+          <div>Site web créé par <a href="#" target="_blank" style="text-decoration: underline;">Aziz</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<nav class="pill-nav">
+  <a href="#home" class="active" data-tgt="home">
+    <svg viewBox="0 0 24 24" fill="none"><path d="m12 4-8 6h3v9h10v-9h3l-8-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="label">Accueil</span>
+  </a>
+  
+  <a href="#about" data-tgt="about">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c1-3.8 4-5.6 7-5.6s6 1.8 7 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="label">À propos</span>
+  </a>
+  
+  <a href="#services" data-tgt="services">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 8v10h16V8M4 8l2-4h12l2 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="label">Services</span>
+  </a>
+  
+  <a href="#gallery" data-tgt="gallery">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="9.5" r="1.6" stroke="currentColor" fill="currentColor"/><path d="m14 13.5 3 3M4 17l4.5-4.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="label">Galerie</span>
+  </a>
+  
+  <a href="#location" data-tgt="location">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span class="label">Adresse</span>
+  </a>
+  
+  <a href="#contact" data-tgt="contact">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="m4 7.5 8 5 8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="label">Contact</span>
+  </a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  // Automatic background slideshow (cycles every 5 seconds)
+  const layers = document.querySelectorAll('#ambient .layer');
+  let current = 0;
+
+  setInterval(() => {
+    layers[current].classList.remove('active');
+    current = (current + 1) % layers.length;
+    layers[current].classList.add('active');
+  }, 10000);
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelectorAll(".pill-nav a");
+    // This targets all main level sections including your brand-new #location
+    const sections = document.querySelectorAll("main > section, section[id]"); 
+
+    // 1. Click to active highlight
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    // 2. Scroll to active highlight
+    const observerOptions = {
+      root: null,
+      rootMargin: "-30% 0px -50% 0px", // Illuminates menu right as section hits center screen
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(link => {
+            if (link.getAttribute("href") === `#${id}`) {
+              link.classList.add("active");
+            } else {
+              link.classList.remove("active");
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  });
+</script>
+<script>
+  // Reveal-on-scroll: fades/slides in every .reveal element the first time
+  // it enters the viewport. Runs immediately on load for anything already
+  // visible (e.g. the hero) so nothing is stuck invisible on first paint.
+  document.addEventListener("DOMContentLoaded", () => {
+    const revealEls = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      // Fallback for very old browsers: just show everything.
+      revealEls.forEach(el => el.classList.add("in"));
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const orb = document.querySelector(".magic-glowing-orb");
+
+    if (orb) {
+      window.addEventListener("mousemove", (e) => {
+        // Affiche l'orbe dès que la souris bouge
+        if (orb.style.opacity === "0" || orb.style.opacity === "") {
+          orb.style.opacity = "1";
+        }
+        
+        // Déplace l'orbe à la position X et Y du curseur
+        orb.style.transform = `translate3d(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%), 0)`;
+      });
+
+      // Masque l'orbe si le curseur sort de l'écran
+      document.addEventListener("mouseleave", () => {
+        orb.style.opacity = "0";
+      });
+    }
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const canvas = document.getElementById("magic-cursor-canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Ajuster la taille du canvas à l'écran
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const mouse = { x: undefined, y: undefined };
+    const particles = [];
+
+    // Détecter le mouvement du curseur
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+
+      // Génère des particules pendant que la souris bouge (crée la traînée)
+      for (let i = 0; i < 3; i++) {
+        particles.push(new Particle(mouse.x, mouse.y));
+      }
+    });
+
+    // Classe pour concevoir chaque étincelle de couleur
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        // Taille aléatoire de la particule
+        this.size = Math.random() * 6 + 2; 
+        
+        // Vitesse de dispersion (direction aléatoire)
+        this.speedX = (Math.random() * 2.5 - 1.25);
+        this.speedY = (Math.random() * 2.5 - 1.25) + 0.5; // Légère gravité vers le bas pour l'effet "coulant"
+        
+        // Teintes de bleu magique à turquoise/cyan
+        const hues = [190, 200, 210, 220, 230]; 
+        this.color = `hsla(${hues[Math.floor(Math.random() * hues.length)]}, 100%, 65%, ${Math.random() * 0.5 + 0.5})`;
+        
+        // Durée de vie de la particule
+        this.life = 1.0;
+        this.decay = Math.random() * 0.015 + 0.01; // Vitesse de disparition
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life -= this.decay;
+        if (this.size > 0.1) this.size -= 0.05;
+      }
+
+      draw() {
+        ctx.save();
+        // Effet de flou lumineux (Glow effect) pour chaque particule
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.life;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Boucle d'animation principale
+    function animate() {
+      // Effacer le canvas à chaque frame tout en gardant une légère traînée transparente
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // SI LA SOURIS EST IMMOBILE : Continuer de faire couler des particules à sa position
+      if (mouse.x !== undefined && mouse.y !== undefined) {
+        // Crée en continu un flux léger d'étincelles même à l'arrêt
+        if (Math.random() < 0.4) { 
+          particles.push(new Particle(mouse.x, mouse.y));
+        }
+      }
+
+      // Mettre à jour et dessiner les particules actives
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+
+        // Supprimer les particules "mortes"
+        if (particles[i].life <= 0 || particles[i].size <= 0.1) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // Cacher l'effet si la souris quitte la fenêtre
+    document.addEventListener("mouseleave", () => {
+      mouse.x = undefined;
+      mouse.y = undefined;
+    });
+  });
+</script>
+</body>
+</html>
